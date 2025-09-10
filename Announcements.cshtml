@@ -1,0 +1,36 @@
+﻿@model IEnumerable<Elele.Hrm.WebUI.Models.ViewModels.Admin.AnnouncementViewModel>
+
+@{
+    ViewData["Title"] = "Duyurular";
+}
+
+<h2>Duyurular</h2>
+
+<a asp-action="CreateAnnouncement" class="btn btn-primary mb-3">Yeni Duyuru Ekle</a>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info">Henüz duyuru bulunmamaktadır.</div>
+}
+else
+{
+    <table class="table table-bordered table-striped">
+        <thead>
+            <tr>
+                <th>Başlık</th>
+                <th>İçerik</th>
+                <th>Tarih</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var announcement in Model)
+            {
+                <tr>
+                    <td>@announcement.Title</td>
+                    <td>@announcement.Content</td>
+                    <td>@announcement.CreatedDate.ToString("dd.MM.yyyy HH:mm")</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

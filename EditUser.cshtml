@@ -1,0 +1,71 @@
+﻿@model Elele.Hrm.WebUI.Models.ViewModels.Admin.EditUserViewModel
+
+@{
+    ViewData["Title"] = "Kullanıcıyı Düzenle";
+}
+
+<h2>Kullanıcıyı Düzenle</h2>
+
+<form asp-action="EditUser" method="post">
+    <input type="hidden" asp-for="Id" />
+
+    <div class="form-group">
+        <label asp-for="FirstName"></label>
+        <input asp-for="FirstName" class="form-control" />
+        <span asp-validation-for="FirstName" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="LastName"></label>
+        <input asp-for="LastName" class="form-control" />
+        <span asp-validation-for="LastName" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="Email"></label>
+        <input asp-for="Email" class="form-control" readonly />
+        <span asp-validation-for="Email" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="DepartmentId">Departman</label>
+        <select asp-for="DepartmentId" asp-items="Model.AvailableDepartments" class="form-control">
+            <option value="">-- Departman Seçin --</option>
+        </select>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="HireDate"></label>
+        <input asp-for="HireDate" type="date" class="form-control" />
+        <span asp-validation-for="HireDate" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="Phone"></label>
+        <input asp-for="Phone" class="form-control" />
+        <span asp-validation-for="Phone" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="ManagerId">Yönetici</label>
+        <select asp-for="ManagerId" asp-items="Model.AvailableManagers" class="form-control">
+            <option value="">-- Yönetici Seçin --</option>
+        </select>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="Role">Rol</label>
+        <select asp-for="Role" asp-items="Model.AvailableRoles" class="form-control">
+            <option value="">-- Rol Seçin --</option>
+        </select>
+        <span asp-validation-for="Role" class="text-danger"></span>
+    </div>
+
+    <div class="form-group form-check">
+        <input type="checkbox" asp-for="IsActive" class="form-check-input" />
+        <label asp-for="IsActive" class="form-check-label"></label>
+    </div>
+
+    <button type="submit" class="btn btn-success">Kaydet</button>
+    <a asp-action="Index" class="btn btn-secondary">Geri Dön</a>
+</form>

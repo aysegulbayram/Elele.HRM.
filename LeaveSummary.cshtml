@@ -1,0 +1,13 @@
+﻿@model Elele.Hrm.WebUI.Models.ViewModels.LeaveRequest.LeaveSummaryViewModel
+
+@{
+    ViewData["Title"] = "İzin Özeti";
+}
+
+<h2>İzin Özeti</h2>
+
+<ul class="list-group">
+    <li class="list-group-item"><strong>Toplam İzin:</strong> @Model.TotalLeave gün</li>
+    <li class="list-group-item"><strong>Kullanılan:</strong> @Model.UsedLeave gün</li>
+    <li class="list-group-item"><strong>Kalan:</strong> @Model.RemainingLeave gün</li>
+</ul>

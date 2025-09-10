@@ -1,0 +1,31 @@
+﻿@model List<Elele.Hrm.Application.DTOs.LeaveRequestDto>
+@{
+    ViewData["Title"] = "Yönetici Onay Bekleyen Talepler";
+}
+
+<h2>Onay Bekleyen Talepler</h2>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Çalışan</th>
+            <th>Tarih</th>
+            <th>Tip</th>
+            <th>İşlem</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.EmployeeName</td>
+                <td>@item.StartDate.ToShortDateString() - @item.EndDate.ToShortDateString()</td>
+                <td>@item.LeaveType</td>
+                <td>
+                    <a asp-action="Approve" asp-route-id="@item.Id" class="btn btn-success btn-sm">Onayla</a>
+                    <a asp-action="Reject" asp-route-id="@item.Id" class="btn btn-danger btn-sm">Reddet</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

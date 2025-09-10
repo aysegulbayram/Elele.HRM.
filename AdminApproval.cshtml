@@ -1,0 +1,58 @@
+﻿@model List<Elele.Hrm.Application.DTOs.LeaveRequestDto>
+
+@{
+    ViewData["Title"] = "Admin İzin Onayları";
+}
+
+<h2>İzin Talepleri (Admin Paneli)</h2>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Çalışan</th>
+            <th>Tarih</th>
+            <th>Tip</th>
+            <th>Durum</th>
+            <th>Yönetici</th>
+            <th>Açıklama</th>
+            <th>İşlem</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.EmployeeName</td>
+                <td>@item.StartDate.ToShortDateString() - @item.EndDate.ToShortDateString()</td>
+                <td>@item.LeaveType</td>
+                <td>
+                    @switch (item.Status)
+                    {
+                        case Elele.Hrm.Domain.Enums.LeaveStatus.Pending:
+                            <span class="badge bg-warning text-dark">Beklemede</span>
+                            break;
+                        case Elele.Hrm.Domain.Enums.LeaveStatus.Approved:
+                            <span class="badge bg-success">Onaylandı</span>
+                            break;
+                        case Elele.Hrm.Domain.Enums.LeaveStatus.Rejected:
+                            <span class="badge bg-danger">Reddedildi</span>
+                            break;
+                    }
+                </td>
+                <td>@item.ManagerName</td>
+                <td>@item.Reason</td>
+                <td>
+                    @if (item.Status == Elele.Hrm.Domain.Enums.LeaveStatus.Pending)
+                    {
+                        <a asp-action="Approve" asp-route-id="@item.Id" class="btn btn-success btn-sm">Onayla</a>
+                        <a asp-action="Reject" asp-route-id="@item.Id" class="btn btn-danger btn-sm">Reddet</a>
+                    }
+                    else
+                    {
+                        <span>-</span>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

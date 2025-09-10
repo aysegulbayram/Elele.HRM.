@@ -1,0 +1,27 @@
+﻿@model Elele.Hrm.WebUI.Models.ViewModels.Admin.AssignRoleViewModel
+
+@{
+    ViewData["Title"] = "Rol Ata";
+}
+
+<h2>Rol Ata</h2>
+
+<form asp-action="AssignRole" method="post">
+    <input type="hidden" asp-for="UserId" />
+    <input type="hidden" asp-for="Email" />
+
+    <div class="form-group">
+        <label>Kullanıcı</label>
+        <input type="text" value="@Model.UserFullName" class="form-control" readonly />
+    </div>
+
+    <div class="form-group">
+        <label asp-for="SelectedRole"></label>
+        <select asp-for="SelectedRole" asp-items="Model.AvailableRoles" class="form-control">
+            <option value="">-- Rol Seçin --</option>
+        </select>
+        <span asp-validation-for="SelectedRole" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Rol Ata</button>
+</form>

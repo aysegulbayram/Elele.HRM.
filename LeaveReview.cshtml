@@ -1,0 +1,19 @@
+﻿@model Elele.Hrm.Application.DTOs.LeaveRequestDto
+
+@{
+    ViewData["Title"] = "İzin Talep İncelemesi";
+}
+
+<h2>İzin Detayı</h2>
+
+<div class="card">
+    <div class="card-body">
+        <h5>@Model.EmployeeName</h5>
+        <p><strong>Tarih:</strong> @Model.StartDate.ToShortDateString() - @Model.EndDate.ToShortDateString()</p>
+        <p><strong>Neden:</strong> @Model.Reason</p>
+        <p><strong>Not:</strong> @Model.AdminNote</p>
+
+        <a asp-action="Approve" asp-route-id="@Model.Id" class="btn btn-success">Onayla</a>
+        <a asp-action="Reject" asp-route-id="@Model.Id" class="btn btn-danger">Reddet</a>
+    </div>
+</div>
